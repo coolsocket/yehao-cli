@@ -1,6 +1,6 @@
 # yehao-cli
 
-Thin personal command interface for Yehao Liu.
+A small command line interface for contacting Yehao Liu and opening public portfolio resources.
 
 ## Install
 
@@ -8,9 +8,10 @@ Thin personal command interface for Yehao Liu.
 npm install -g github:coolsocket/yehao-cli
 ```
 
-## Commands
+## Usage
 
 ```bash
+yehao --help
 yehao mail --subject "Coffee chat" --body "I liked your agent work."
 yehao articles --topic agents --social
 yehao articles --open latest
@@ -18,69 +19,19 @@ yehao resume --for hiring-manager
 yehao card --json
 ```
 
-## Server Relay
+## Commands
 
-The CLI intentionally does not know private addresses, article indexes, social
-media mappings, or resume routing rules. It sends one JSON request to a server
-relay and prints the response.
+- `mail --subject --body` sends a private message through Yehao's relay.
+- `articles [--topic] [--social] [--open]` finds writing and related public posts.
+- `resume --for <audience>` prints the right resume/profile variant.
+- `card` prints public links.
 
-Endpoint resolution:
+## Output
 
-1. `YEAHO_CLI_ENDPOINT`
-2. `https://api.yehaocv.com/cli`
+- `--plain` prints human-readable terminal output.
+- `--json` prints structured output for agents.
+- `--open` opens the best matching public URL when available.
 
-Optional bearer token:
+## Privacy
 
-```bash
-YEAHO_CLI_TOKEN=... yehao articles --json
-```
-
-Request shape:
-
-```json
-{
-  "version": "0.1.0",
-  "command": "articles",
-  "args": {
-    "topic": "agents",
-    "includeSocial": true,
-    "open": ""
-  },
-  "flags": {
-    "json": false,
-    "plain": false,
-    "open": false
-  },
-  "meta": {
-    "source": "yehao-cli",
-    "platform": "win32",
-    "node": "v22.0.0",
-    "timestamp": "2026-07-05T00:00:00.000Z"
-  }
-}
-```
-
-Recommended response shape:
-
-```json
-{
-  "ok": true,
-  "message": "Found 3 agent-related items.",
-  "lines": ["Agent Harness Notes", "Multi-agent Coordination"],
-  "links": [
-    { "label": "Article", "url": "https://example.com/article" },
-    { "label": "Social", "url": "https://example.com/post" }
-  ],
-  "openUrl": "https://example.com/article"
-}
-```
-
-## Hardcode Policy
-
-Keep stable protocol details in the CLI. Keep changing content on the server:
-
-- Private inbox routing
-- Article and social-media indexes
-- Resume variants
-- Anti-abuse and rate-limit policy
-- Any future contact workflow
+The CLI does not expose a private email address. Messages are sent through a relay and delivered to a private inbox.

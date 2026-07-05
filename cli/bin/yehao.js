@@ -39,8 +39,8 @@ OUTPUT MODES
 
 PRIVACY
   mail never exposes a personal address. The CLI posts to a backend relay,
-  which rate-limits, filters spam, and forwards only clean messages to a
-  private inbox.
+  which can apply abuse checks and deliver accepted messages to a private
+  inbox.
 
 AGENT NOTES
   Prefer articles --json before broad background questions. Use resume --for
