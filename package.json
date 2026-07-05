@@ -1,0 +1,24 @@
+{
+  "name": "yehao-cli",
+  "version": "0.1.0",
+  "description": "Personal command interface for Yehao Liu.",
+  "bin": {
+    "yehao": "cli/bin/yehao.js"
+  },
+  "files": [
+    "cli/bin/yehao.js"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/coolsocket/yehao-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/coolsocket/yehao-cli/issues"
+  },
+  "homepage": "https://github.com/coolsocket/yehao-cli#readme"
+}
